@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para ti ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Playfair Display',serif;
+    overflow-x:hidden;
+    animation:fondo 20s infinite alternate;
+}
+
+@keyframes fondo{
+    0%{background:#ffdde1;}
+    50%{background:#ffd6e0;}
+    100%{background:#ee9ca7;}
+}
+
+.card{
+    background:rgba(255,255,255,0.96);
+    width:90%;
+    max-width:760px;
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 20px 45px rgba(0,0,0,0.25);
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:3.2em;
+    color:#e63946;
+    margin-bottom:5px;
+}
+
+.date{
+    font-size:1em;
+    color:#b23a48;
+    margin-bottom:30px;
+}
+
+p{
+    font-size:1.05em;
+    line-height:1.4;
+    letter-spacing:0.2px;
+    color:#333;
+    margin:8px 0;
+    opacity:0;
+    animation:fadeText 1.2s forwards;
+}
+
+@keyframes fadeText{
+    to{opacity:1;}
+}
+
+button{
+    margin-top:30px;
+    padding:14px 30px;
+    border-radius:40px;
+    border:none;
+    background:#e63946;
+    color:white;
+    font-size:1em;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4d6d;
+    transform:scale(1.06);
+}
+
+.final{
+    display:none;
+    margin-top:40px;
+    font-family:'Great Vibes',cursive;
+    font-size:2.4em;
+    color:#e63946;
+    animation:fadeUp 2.5s ease forwards;
+}
+
+.signature{
+    margin-top:20px;
+    font-size:1.3em;
+    color:#444;
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:float 7s linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+    from{transform:translateY(0);opacity:1;}
+    to{transform:translateY(-120vh);opacity:0;}
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Para ti ❤️</h1>
+<div class="date" id="date"></div>
+
+<div id="texto"></div>
+
+<button onclick="iniciarTodo()">💗 Toca aquí</button>
+
+<div class="final" id="final">
+Este amor no es perfecto,  
+pero es mío,  
+y es para ti. ❤️  
+
+<div class="signature">
+— Benjamin
+</div>
+</div>
+
+</div>
+
+<audio id="musica" loop>
+    <source src="loco.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const carta = [
+"Hay cosas que nunca supe cómo decir en voz alta,",
+"palabras que se me quedan atrapadas en el pecho",
+"y sentimientos que me cuesta ordenar.",
+"",
+"Este 14 de febrero no quise regalar algo común.",
+"Quise regalarte algo que naciera de mí,",
+"aunque tuviera errores,",
+"aunque no fuera perfecto.",
+"",
+"Porque así es este amor.",
+"",
+"Es un amor adolescente,",
+"de esos que sienten demasiado,",
+"que se equivocan,",
+"que dudan,",
+"pero que aman con el corazón completo.",
+"",
+"Desde que llegaste,",
+"los días se sienten distintos.",
+"Las canciones tienen más sentido,",
+"los silencios no incomodan tanto,",
+"y los momentos simples se vuelven importantes.",
+"",
+"Me gustas cuando sonríes,",
+"pero también cuando estás seria,",
+"cuando dudas,",
+"cuando te enojas,",
+"cuando eres tú sin filtros.",
+"",
+"No prometo hacerlo todo bien.",
+"Prometo intentarlo.",
+"Prometo cuidarte,",
+"escucharte,",
+"y elegirte incluso en los días difíciles.",
+"",
+"Puede que seamos jóvenes,",
+"pero lo que siento no es un juego.",
+"No es costumbre.",
+"No es un momento.",
+"Eres tú.",
+"",
+"Y si alguna vez dudo,",
+"si alguna vez tengo miedo,",
+"igual me quedo.",
+"Porque este amor,",
+"aunque imperfecto,",
+"es sincero."
+];
+
+let linea = 0;
+let letra = 0;
+let musicaIniciada = false;
+
+function escribirMaquina(){
+    if(linea < carta.length){
+        if(letra === 0){
+            var p = document.createElement("p");
+            p.textContent = "";
+            document.getElementById("texto").appendChild(p);
+        }
+        let actual = carta[linea];
+        let pActual = document.getElementById("texto").lastChild;
+
+        if(letra < actual.length){
+            pActual.textContent += actual[letra];
+            letra++;
+            setTimeout(escribirMaquina, 40);
+        } else {
+            linea++;
+            letra = 0;
+            setTimeout(escribirMaquina, 500);
+        }
+    }
+}
+
+function iniciarTodo(){
+    if(!musicaIniciada){
+        document.getElementById("musica").play();
+        musicaIniciada = true;
+        escribirMaquina();
+    } else {
+        document.getElementById("final").style.display = "block";
+    }
+}
+
+// fecha animada
+const fecha = "14 de febrero 💘";
+let i = 0;
+setInterval(() => {
+    if(i < fecha.length){
+        document.getElementById("date").textContent += fecha[i];
+        i++;
+    }
+}, 120);
+
+// corazones
+setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*18+16)+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),7000);
+},450);
+</script>
+
+</body>
+</html>
